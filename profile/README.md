@@ -7,12 +7,13 @@ Currently working on [REA for Claude](https://github.com/NoLucas/REA-for-Claude)
 <tr>
 <td valign="top" width="33%">
 
-### Recent releases
+### Projects
 
-<!-- releases starts -->
-<!-- releases ends -->
+**xlightCAD_engine** - Rust-based, NX-class CAD engine - 2026-12-04
 
-More [recent releases](https://github.com/NoLucas?tab=repositories&sort=updated)
+**xlight** - MCP server delivering space engineering research - 2026-12-03
+
+**Pawlooks_albumapp** - Pet photo album app - 2026-11-21
 
 </td>
 <td valign="top" width="33%">

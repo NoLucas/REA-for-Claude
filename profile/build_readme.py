@@ -4,7 +4,6 @@
 Usage: GITHUB_TOKEN=... python build_readme.py [--user NoLucas] [--readme README.md]
 Standard library only. No token also works (lower rate limit)."""
 import argparse, json, os, pathlib, re, urllib.request
-from concurrent.futures import ThreadPoolExecutor
 
 API = "https://api.github.com"
 
@@ -19,23 +18,6 @@ def get(path):
 
 def day(ts):
     return ts[:10]
-
-
-def releases(user, repos, limit=8):
-    def latest(repo):
-        try:
-            rel = get(f"/repos/{user}/{repo['name']}/releases?per_page=1")
-        except Exception:
-            return None
-        return (repo, rel[0]) if rel else None
-
-    with ThreadPoolExecutor(8) as ex:
-        found = [x for x in ex.map(latest, repos[:30]) if x]
-    found.sort(key=lambda x: x[1]["published_at"] or x[1]["created_at"], reverse=True)
-    return [
-        f"[{r['name']} {rel['tag_name']}]({rel['html_url']}) - {day(rel['published_at'] or rel['created_at'])}"
-        for r, rel in found[:limit]
-    ] or ["_No releases yet_"]
 
 
 def updated(repos, limit=8):
@@ -73,7 +55,6 @@ def main():
     repos = [r for r in get(f"/users/{a.user}/repos?sort=pushed&per_page=100&type=owner") if not r["fork"] and not r["private"]]
     path = pathlib.Path(a.readme)
     text = path.read_text(encoding="utf-8")
-    text = replace(text, "releases", releases(a.user, repos))
     text = replace(text, "repos", updated(repos))
     text = replace(text, "commits", commits(a.user))
     path.write_text(text, encoding="utf-8")
