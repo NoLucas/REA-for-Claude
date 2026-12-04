@@ -1,7 +1,7 @@
 <!-- 이 파일은 build_readme.py 가 자동으로 갱신합니다. 표 안쪽(마커 사이)을 직접 고치지 마세요. -->
 **NoLucas** / README.md
 
-Currently working on [REA for Claude](https://github.com/NoLucas/REA-for-Claude) and associated projects. Browse [my repositories](https://github.com/NoLucas?tab=repositories) or follow me [on GitHub](https://github.com/NoLucas).
+Currently working on xlightCAD_engine and associated projects. Browse [my repositories](https://github.com/NoLucas?tab=repositories) or follow me [on GitHub](https://github.com/NoLucas).
 
 <table>
 <tr>
@@ -9,11 +9,11 @@ Currently working on [REA for Claude](https://github.com/NoLucas/REA-for-Claude)
 
 ### Projects
 
-**xlightCAD_engine** - Rust-based, NX-class CAD engine - 2026-12-04
+**xlightCAD_engine** - Rust-based, NX-class CAD engine - 2026-11-29 ~
 
-**xlight** - MCP server delivering space engineering research - 2026-12-03
+**xlight** - MCP server delivering space engineering research - 2026-11-21 ~
 
-**Pawlooks_albumapp** - Pet photo album app - 2026-11-21
+**Pawlooks_albumapp** - Dart-based, Pet photo album app - 2026-10-27 ~
 
 </td>
 <td valign="top" width="33%">
