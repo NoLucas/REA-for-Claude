@@ -24,23 +24,6 @@ def updated(repos, limit=8):
     return [f"[{r['name']}]({r['html_url']}) - {day(r['pushed_at'])}" for r in repos[:limit]] or ["_Nothing yet_"]
 
 
-def commits(user, limit=8):
-    out, seen = [], set()
-    for ev in get(f"/users/{user}/events/public?per_page=100"):
-        if ev["type"] != "PushEvent":
-            continue
-        for c in reversed(ev["payload"].get("commits", [])):
-            if c["sha"] in seen:
-                continue
-            seen.add(c["sha"])
-            msg = c["message"].splitlines()[0].replace("[", "\\[").replace("]", "\\]")
-            if len(msg) > 60:
-                msg = msg[:57] + "..."
-            url = f"https://github.com/{ev['repo']['name']}/commit/{c['sha']}"
-            out.append(f"[{msg}]({url}) - {day(ev['created_at'])}")
-    return out[:limit] or ["_No recent commits_"]
-
-
 def replace(text, name, lines):
     body = "\n\n".join(lines)
     pat = re.compile(rf"(<!-- {name} starts -->).*?(<!-- {name} ends -->)", re.S)
@@ -56,7 +39,6 @@ def main():
     path = pathlib.Path(a.readme)
     text = path.read_text(encoding="utf-8")
     text = replace(text, "repos", updated(repos))
-    text = replace(text, "commits", commits(a.user))
     path.write_text(text, encoding="utf-8")
 
 
