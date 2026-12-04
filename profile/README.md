@@ -1,7 +1,7 @@
 <!-- 이 파일은 build_readme.py 가 자동으로 갱신합니다. 표 안쪽(마커 사이)을 직접 고치지 마세요. -->
 **NoLucas** / README.md
 
-Currently working on xlightCAD_engine and associated projects. Browse [my repositories](https://github.com/NoLucas?tab=repositories) or follow me [on GitHub](https://github.com/NoLucas).
+Currently working on xlightCAD_engine and associated projects.
 
 <table>
 <tr>
@@ -45,11 +45,11 @@ More on [GitHub](https://github.com/NoLucas?tab=repositories)
 
 ### Languages
 
-<img alt="Rust, Dart, Flutter, Python, JavaScript, Bash" src="https://skillicons.dev/icons?i=rust,dart,flutter,python,js,bash&perline=3">
+<img alt="Dart, Flutter, Python, HTML, TypeScript, Rust, Java, JavaScript, Kotlin, Swift, CSS, PostgreSQL, PowerShell, C++, Bash, Docker, CMake, Ruby" src="https://skillicons.dev/icons?i=dart,flutter,python,html,ts,rust,java,js,kotlin,swift,css,postgres,powershell,cpp,bash,docker,cmake,ruby&perline=6">
 
 </td>
 </tr>
 </table>
 
-[How this works](https://github.com/NoLucas/REA-for-Claude/tree/main) ·
+
 <a href="https://github.com/NoLucas/NoLucas/actions/workflows/build.yml"><img align="right" alt="Build README" src="https://github.com/NoLucas/NoLucas/actions/workflows/build.yml/badge.svg"></a>
